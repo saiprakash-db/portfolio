@@ -1,4 +1,4 @@
-/* Quiet Pipeline — editorial refinement. Shared content and accessibility tokens live in styles.css. */
+/* Quiet Pipeline: editorial refinements. Shared content and accessibility tokens live in styles.css. */
 :root {
   --display: "Outfit", system-ui, sans-serif;
   --shadow: 0 2px 3px #252b2510, 0 16px 38px -28px #252b2530;

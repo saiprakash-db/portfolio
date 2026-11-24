@@ -20,7 +20,7 @@ function ProjectSnapshot({ project }: { project: Project }) {
       {project.id === "olist" ? (
         <div className="commerce-visual">
           <div className="visual-heading">
-            <span className="mono">OLIST / BUSINESS SNAPSHOT</span>
+            <span className="mono">OLIST / PROJECT OVERVIEW</span>
             <span className="visual-badge">SQL → AI/BI</span>
           </div>
           <div className="commerce-value">
@@ -28,7 +28,7 @@ function ProjectSnapshot({ project }: { project: Project }) {
             <span>{projectSnapshots.olist.unit}</span>
           </div>
           <span className="visual-metric-label">
-            Product revenue, explored from the source.
+            Total product revenue in the Olist data.
           </span>
           <div className="commerce-ledger">
             <div>
@@ -40,7 +40,7 @@ function ProjectSnapshot({ project }: { project: Project }) {
               <strong>{projectSnapshots.olist.items}</strong>
             </div>
             <div>
-              <span>Visualizations</span>
+              <span>Dashboard charts</span>
               <strong>{projectSnapshots.olist.visualizations}</strong>
             </div>
           </div>
@@ -52,8 +52,8 @@ function ProjectSnapshot({ project }: { project: Project }) {
       ) : (
         <div className="churn-visual">
           <div className="visual-heading">
-            <span className="mono">KKBOX / MODEL EVALUATION</span>
-            <span className="visual-badge">LEAKAGE-SAFE</span>
+            <span className="mono">KKBOX / CHURN MODEL</span>
+            <span className="visual-badge">FUTURE-DATA CHECKED</span>
           </div>
           <div className="churn-score">
             <strong>{modelComparison[1].value}</strong>
@@ -76,7 +76,7 @@ function ProjectSnapshot({ project }: { project: Project }) {
           </div>
           <div className="churn-audit">
             <span>
-              <Icon name="check" size={15} /> Temporal leakage audit
+              <Icon name="check" size={15} /> Future-data check
             </span>
             <strong>{projectSnapshots.kkbox.audit}</strong>
           </div>
@@ -140,7 +140,7 @@ export function ProjectMini({ project }: { project: Project }) {
             </span>
             <ProjectSnapshot project={project} />
             <span className="exhibit-disclosure">
-              Project summary · figures from the repository
+              Project summary and figures from the repository.
             </span>
           </motion.div>
           <motion.div
@@ -157,7 +157,7 @@ export function ProjectMini({ project }: { project: Project }) {
             transition={transition}
           >
             <span className="exhibit-document-label mono">
-              BEHIND THE RESULT <Icon name="code" size={16} />
+              WHAT I DID <Icon name="code" size={16} />
             </span>
             <h4>{copy.heading}</h4>
             <ol>
@@ -173,7 +173,7 @@ export function ProjectMini({ project }: { project: Project }) {
               href={`${project.repo}/blob/main/${project.dashboard}`}
               className="exhibit-dashboard"
             >
-              View original dashboard <Icon size={14} />
+              View the dashboard on GitHub <Icon size={14} />
             </External>
           </motion.div>
         </div>
@@ -189,7 +189,7 @@ export function ProjectMini({ project }: { project: Project }) {
             aria-controls={panelId}
             onClick={() => setOpen((value) => !value)}
           >
-            {open ? "Back to results" : "Look inside"}
+            {open ? "Back to summary" : "See what I did"}
             <motion.span
               aria-hidden="true"
               animate={{ rotate: open ? 180 : 0 }}
@@ -279,16 +279,16 @@ function Dashboard({ project }: { project: Project }) {
           <span className="dashboard-symbol">
             <Icon name="database" size={28} />
           </span>
-          <h4>The dashboard, at the source.</h4>
+          <h4>Dashboard preview</h4>
           <p>{project.dashboardDescription}</p>
           <External
             href={`${project.repo}/blob/main/${project.dashboard}`}
             className="text-link"
           >
-            View original on GitHub <Icon size={16} />
+            View the dashboard on GitHub <Icon size={16} />
           </External>
           <span className="asset-note">
-            Preview unavailable: the original image could not be fetched.
+            The preview isn’t available here. You can view the dashboard on GitHub.
           </span>
         </div>
       )}
@@ -318,14 +318,14 @@ export function ProjectStory({ project }: { project: Project }) {
       <div className="story-body">
         <div className="story-context">
           <Reveal>
-            <span className="eyebrow">THE QUESTION</span>
+            <span className="eyebrow">WHAT I WANTED TO KNOW</span>
             <p className="problem">{project.problem}</p>
             <div className="data-context">
-              <span className="eyebrow">THE DATA</span>
+              <span className="eyebrow">DATA USED</span>
               <p>{project.data}</p>
             </div>
             <div className="source-files">
-              <span className="eyebrow">FOLLOW THE WORK</span>
+              <span className="eyebrow">PROJECT FILES</span>
               {project.files.map((f) => (
                 <External
                   key={f.path}
@@ -356,11 +356,11 @@ export function ProjectStory({ project }: { project: Project }) {
       <Reveal>
         <div className="pipeline-container">
           <div className="pipeline-caption">
-            <span className="eyebrow">THE PIPELINE</span>
+            <span className="eyebrow">PIPELINE STEPS</span>
             <span className="mono">
               {project.id === "kkbox"
-                ? "10 NOTEBOOKS · BATCH WORKFLOW"
-                : "FROM SOURCE TO DOCUMENTATION"}
+                ? "10 NOTEBOOKS / BATCH WORKFLOW"
+                : "FROM ORDERS TO DASHBOARD"}
             </span>
           </div>
           <Pipeline stages={project.pipeline} />
@@ -378,11 +378,11 @@ export function ProjectStory({ project }: { project: Project }) {
       </Reveal>
       <div className="insight-grid">
         <Reveal className="insight-copy">
-          <span className="eyebrow">WHAT THE DATA SAYS</span>
+          <span className="eyebrow">RESULTS</span>
           <h4>
             {project.id === "olist"
-              ? "Delivery leaves an impression."
-              : "Renewal behavior carries a signal."}
+              ? "Delivery times and customer reviews"
+              : "Auto-renew and churn"}
           </h4>
           <p>{project.insight}</p>
         </Reveal>
@@ -405,7 +405,7 @@ export function ProjectStory({ project }: { project: Project }) {
                 <strong>10.6</strong>
               </div>
               <span className="chart-note">
-                Observed association · shorter delivery, higher reviews
+                Lower-rated orders took longer to arrive on average.
               </span>
             </>
           ) : (
@@ -423,7 +423,7 @@ export function ProjectStory({ project }: { project: Project }) {
                 </div>
               ))}
               <span className="chart-note">
-                Random Forest selected · dataset churn rate 6.39%
+                Random Forest performed best. Churn rate: 6.39%.
               </span>
             </>
           )}
@@ -433,7 +433,7 @@ export function ProjectStory({ project }: { project: Project }) {
         <aside className="honesty-note">
           <span className="note-symbol">i</span>
           <div>
-            <strong>A note on interpretation</strong>
+            <strong>How to read these results</strong>
             <p>{project.caveat}</p>
           </div>
         </aside>

@@ -81,7 +81,7 @@ export function CommandPalette({
         <input
           ref={input}
           value={query}
-          placeholder="Search this portfolio…"
+          placeholder="Search sections and projects"
           aria-label="Search sections"
           role="combobox"
           aria-autocomplete="list"
@@ -153,7 +153,7 @@ export function CommandPalette({
           ))
         ) : (
           <p className="no-results" role="status">
-            No matching sections. Try “Projects” or “About”.
+            No matches. Try searching for “Projects” or “About”.
           </p>
         )}
       </div>

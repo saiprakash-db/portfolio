@@ -9,16 +9,16 @@ export const profile = {
   linkedin: "https://www.linkedin.com/in/sai-prakash-lingala-400854287",
   resume: "/assets/sai-prakash-lingala-resume.pdf",
   headline: ["Sai Prakash", "Lingala."],
-  roleLine: "A foundation in AI. A focus on data engineering.",
-  availability: "Available for junior data engineering roles",
+  roleLine: "AI graduate looking to build a career in data engineering.",
+  availability: "Looking for a junior data engineering role",
   introduction:
-    "I’m a recent AI graduate in Hyderabad. I work with Python, SQL and Databricks to build careful, reproducible data pipelines—from the first validation check to the final insight.",
+    "I recently graduated in AI and live in Hyderabad. I use Python, SQL and Databricks to build reliable data pipelines, from checking the source data to sharing the results.",
   about:
-    "I’m a recent B.Tech graduate in Artificial Intelligence from Anurag University, based in Hyderabad. I’m looking for my first Data Engineer or Junior Data Engineer role, where I can put my Python, SQL and Databricks foundation to work.",
+    "I recently finished my B.Tech in Artificial Intelligence at Anurag University. I’m based in Hyderabad and looking for my first role in data engineering. I’ve been building with Python, SQL and Databricks, and I’m keen to keep learning on real projects.",
   philosophy:
-    "I enjoy the work before the dashboard: checking keys, cleaning transactions, questioning a suspiciously good model. My analytics and machine learning projects have taught me that a useful result starts with data you can trust.",
+    "I like getting the details right before making a dashboard. I check keys, clean messy records and ask whether a model’s results make sense. I’ve learned that good data checks make the results easier to explain and trust.",
   cricket:
-    "Away from the notebooks, I follow cricket. Every match is a dataset—patterns, decisions and a little uncertainty.",
+    "When I’m away from my laptop, I’m usually watching cricket. I enjoy spotting the patterns in a match almost as much as the game itself.",
   languages: ["English", "Telugu", "Hindi"],
 };
 export const navigation = [
@@ -26,7 +26,7 @@ export const navigation = [
   { id: "overview", label: "Overview" },
   { id: "projects", label: "Projects" },
   { id: "skills", label: "Skills" },
-  { id: "journey", label: "Journey" },
+  { id: "journey", label: "Education" },
   { id: "about", label: "About" },
   { id: "contact", label: "Contact" },
 ];
@@ -85,15 +85,15 @@ export const projects: Project[] = [
     id: "olist",
     number: "01",
     title: "Olist E-Commerce Data Analytics",
-    shortTitle: "From orders to understanding.",
+    shortTitle: "Olist sales and delivery analysis.",
     category: "SQL ANALYTICS · E-COMMERCE",
     description:
-      "Multi-table validation, business analysis and a 12-visual dashboard. A clear path from transactional data to business decisions.",
+      "I checked the Olist tables, analyzed sales and delivery patterns, and brought the findings together in a 12-chart dashboard.",
     repo: "https://github.com/saiprakash-db/olist-ecommerce-data-analysis",
     stack: ["SQL", "Databricks SQL", "Databricks AI/BI", "GitHub"],
     problem:
-      "How do sales, seller performance and delivery experience fit together? Before answering, make sure the tables tell a consistent story.",
-    data: "Multi-table Olist transactional data spanning 99,441 orders and 112,650 items, with customer geography, products, payments, sellers, delivery dates and reviews.",
+      "I wanted to see how sales, seller performance and delivery times relate. First, I checked that the tables joined cleanly.",
+    data: "The Olist data covers 99,441 orders and 112,650 items, along with customer locations, products, payments, sellers, delivery dates and reviews.",
     pipeline: [
       "Data",
       "Validation",
@@ -104,16 +104,16 @@ export const projects: Project[] = [
     ],
     approach: [
       {
-        title: "Validate the relationships.",
-        text: "Check primary and foreign keys, missing values, dates, prices and review scores before joining the transactional tables.",
+        title: "Check the data first.",
+        text: "Before joining the tables, I checked keys, missing values, dates, prices and review scores.",
       },
       {
-        title: "Turn SQL into questions.",
-        text: "Analyze revenue, product categories, payments, seller concentration and customer geography; examine delivery time alongside customer reviews.",
+        title: "Look for useful patterns.",
+        text: "I looked at revenue, product categories, payment methods, seller concentration and customer locations. I also compared delivery times with reviews.",
       },
       {
-        title: "Make the findings usable.",
-        text: "Serve the analysis in a Databricks AI/BI dashboard with 12 visualizations and Customer State and Payment Method filters. Document the business insights alongside the SQL.",
+        title: "Share the results.",
+        text: "I put the analysis in a Databricks AI/BI dashboard with 12 charts and filters for customer state and payment method. I also wrote up the main findings.",
       },
     ],
     metrics: [
@@ -123,14 +123,14 @@ export const projects: Project[] = [
       { value: "4.09 / 5", label: "Average review score" },
     ],
     insight:
-      "Lower review scores are associated with longer delivery times: 21.3 days for 1-star reviews compared with 10.6 days for 5-star reviews. The top 10 sellers account for approximately 13.15% of revenue.",
+      "Orders with a 1-star review took 21.3 days to arrive on average, compared with 10.6 days for 5-star reviews. That suggests a link between delivery time and reviews, but it doesn’t prove one caused the other. The 10 largest sellers brought in about 13.15% of revenue.",
     caveat:
-      "Delivery time and review score show an association, not proof of causation.",
+      "Delivery time and review scores are linked in this data, but that doesn’t prove one caused the other.",
     dashboard: "dashboard/olist-ecommerce-dashboard.png",
     dashboardAlt:
       "Olist Databricks AI/BI dashboard with sales, delivery, seller and customer review visualizations",
     dashboardDescription:
-      "12 visualizations · Customer State & Payment Method filters",
+      "12 charts with filters for customer state and payment method",
     files: [
       { name: "Validation SQL", path: "sql/01_data_validation.sql" },
       { name: "Business analysis", path: "sql/02_business_analysis.sql" },
@@ -141,10 +141,10 @@ export const projects: Project[] = [
     id: "kkbox",
     number: "02",
     title: "KKBOX Churn & Cohort Retention Pipeline",
-    shortTitle: "Better signals. No future leaks.",
+    shortTitle: "KKBOX churn analysis.",
     category: "BATCH PIPELINE · MACHINE LEARNING",
     description:
-      "A leakage-safe subscription pipeline connecting transaction cleaning, feature engineering, model evaluation and Power BI.",
+      "I cleaned subscription data, checked for future-data leakage, compared two models and shared the results in Power BI.",
     repo: "https://github.com/saiprakash-db/subscription-churn-prediction-databricks",
     stack: [
       "SQL",
@@ -158,8 +158,8 @@ export const projects: Project[] = [
       "GitHub",
     ],
     problem:
-      "Which subscription patterns signal churn—and can a model identify them without accidentally seeing the future?",
-    data: "A 200,000-customer stratified sample and 3,172,115 leakage-safe transactions. The analytical dataset has a 6.39% churn rate and zero post-expiry transactions after the temporal leakage audit.",
+      "I looked at which subscription behaviors are linked to churn, then checked whether a model could spot them without using future information.",
+    data: "The analysis uses a stratified sample of 200,000 customers and 3,172,115 transactions. After checking for temporal leakage, the dataset had a 6.39% churn rate and no transactions after a subscription expired.",
     pipeline: [
       "Customer scope",
       "Cleaning",
@@ -176,16 +176,16 @@ export const projects: Project[] = [
     ],
     approach: [
       {
-        title: "Build the analytical foundation.",
-        text: "Scope the customer sample, clean subscription and transaction data, and audit transaction timing against subscription expiry before engineering features.",
+        title: "Get the data ready.",
+        text: "I selected the customer sample, cleaned the subscription and transaction records, and checked transaction dates against subscription expiry before building features.",
       },
       {
-        title: "Keep the future out of training.",
-        text: "Build a leakage-safe ML dataset, analyze cohort activity and churn patterns, and compare Logistic Regression with Random Forest using Spark MLlib.",
+        title: "Keep future data out of the model.",
+        text: "I built the modeling dataset, looked at cohort activity and churn, then compared Logistic Regression with Random Forest in Spark MLlib.",
       },
       {
-        title: "Evaluate, track and explain.",
-        text: "Select Random Forest, track experiments in MLflow and serve business insights in Power BI. The automated batch workflow is organized across 10 notebooks.",
+        title: "Compare the models and share the results.",
+        text: "I chose Random Forest, tracked the experiments in MLflow and put the findings in Power BI. The batch workflow is organized into 10 notebooks.",
       },
     ],
     metrics: [
@@ -195,14 +195,14 @@ export const projects: Project[] = [
       { value: "0.9137", label: "Random Forest recall" },
     ],
     insight:
-      "Churn is 31.92% among customers without auto-renew, compared with 2.95% for always-auto-renew and 0.60% for auto-renew with no cancellations. These observed segments suggest where to investigate subscription friction.",
+      "Churn was 31.92% for customers without auto-renew, 2.95% for those who always used it, and 0.60% for customers who enabled it and never cancelled. The numbers differ, but this analysis can’t show whether auto-renew caused that difference.",
     caveat:
-      "Results are based on a sample, with no user-log features. “Month 12 Activity Rate” measures activity, not true retention. Observed associations do not establish that enabling auto-renew causes lower churn.",
+      "These results come from a sample and don’t use user-log features. “Month 12 Activity Rate” measures activity, not true retention. The patterns here don’t show that enabling auto-renew causes lower churn.",
     dashboard: "docs/kkbox_dashboard.png",
     dashboardAlt:
       "KKBOX Power BI dashboard showing subscription churn, cohort activity and model results",
     dashboardDescription:
-      "Power BI · Churn, cohort activity & customer behavior",
+      "Power BI report on churn, cohort activity and customer behavior",
     files: [
       { name: "10 notebooks", path: "notebooks" },
       { name: "Validation SQL", path: "sql/data_validation.sql" },
@@ -214,7 +214,7 @@ export const skills = [
   {
     number: "01",
     title: "Build & transform",
-    description: "From raw records to a usable dataset.",
+    description: "Turn raw records into data I can work with.",
     items: [
       "Python",
       "SQL",
@@ -229,7 +229,7 @@ export const skills = [
   {
     number: "02",
     title: "Validate & analyze",
-    description: "Question the data before the result.",
+    description: "Check the data before drawing conclusions.",
     items: [
       "MySQL",
       "Databricks SQL",
@@ -244,7 +244,7 @@ export const skills = [
   {
     number: "03",
     title: "Model & communicate",
-    description: "Make the output understandable.",
+    description: "Build models and explain what they show.",
     items: [
       "Power BI",
       "Excel",
@@ -257,8 +257,8 @@ export const skills = [
   },
   {
     number: "04",
-    title: "Work thoughtfully",
-    description: "Reproducible work. Clear communication.",
+    title: "Work well with others",
+    description: "Keep the work organized and easy to follow.",
     items: [
       "Git",
       "GitHub",
@@ -270,18 +270,18 @@ export const skills = [
       "GPT",
       "Gemini",
     ],
-    note: "I use AI tools to assist with data-related tasks.",
+    note: "I use AI tools to help with routine tasks, then check the output before using it.",
   },
 ];
 export const education = [
   {
-    date: "2022 — 2026",
+    date: "2022 to 2026",
     school: "Anurag University",
     qualification: "B.Tech · Artificial Intelligence",
     result: "Graduate",
   },
   {
-    date: "2020 — 2022",
+    date: "2020 to 2022",
     school: "Narayana Junior College",
     qualification: "Intermediate",
     result: "70.1%",
@@ -298,7 +298,7 @@ export const certifications = [
     issuer: "Deloitte Australia · Forage",
     title: "Data Analytics Job Simulation",
     date: "27 September 2026",
-    text: "Completed practical tasks in data analysis and forensic technology. A virtual job simulation.",
+    text: "Completed practical data analysis and forensic technology tasks in Deloitte’s virtual job simulation.",
     url: "https://www.theforage.com/completion-certificates/9PBTqmSxAf6zZTseP/io9DzWKe3PTsiS6GG_9PBTqmSxAf6zZTseP_6ab8d6e2a90bc149451dc0bf_1790502661640_completion_certificate.pdf",
     image: "/assets/deloitte-certificate.webp",
     mark: "Deloitte",
@@ -307,7 +307,7 @@ export const certifications = [
     issuer: "IBM Skills Network · Cognitive Class",
     title: "SQL and Relational Databases 101",
     date: "28 September 2026",
-    text: "Completed DB0101EN with a passing grade. Issued by Cognitive Class and provided by IBM Skills Network.",
+    text: "Passed DB0101EN, an introductory course on SQL and relational databases from IBM Skills Network.",
     url: "https://courses.cognitiveclass.ai/certificates/b97d7f4a701b42dda28a5ec616667adb",
     image: "/assets/ibm-certificate.webp",
     mark: "IBM",
@@ -319,50 +319,50 @@ export const modelComparison = [
 ];
 
 export const workbench = {
-  title: "A look at my process",
-  caption: "Good answers start with careful groundwork.",
+  title: "How I work",
+  caption: "I check the data before I trust the results.",
   stages: [
     {
       id: "ingest",
       label: "Ingest",
       number: "01",
-      title: "Start with the source.",
-      description: "Understand the tables before connecting them.",
+      title: "Start with the data.",
+      description: "I look over each table before joining anything.",
       rows: [
         ["Orders", "Order lifecycle"],
         ["Order items", "Products & prices"],
         ["Customers", "Customer geography"],
         ["Reviews", "Customer feedback"],
       ],
-      footer: "OLIST · SOURCE STRUCTURE",
+      footer: "OLIST · SOURCE TABLES",
     },
     {
       id: "validate",
       label: "Validate",
       number: "02",
-      title: "Make every check count.",
-      description: "A useful answer starts with a reliable input.",
+      title: "Check the basics.",
+      description: "I check keys, missing values and whether the numbers make sense.",
       rows: [
         ["Primary & foreign keys", "Relationships"],
         ["Nulls & missing values", "Completeness"],
         ["Dates & prices", "Consistency"],
         ["Review scores", "Valid ranges"],
       ],
-      footer: "OLIST · VALIDATION APPROACH",
+      footer: "OLIST · DATA CHECKS",
     },
     {
       id: "serve",
       label: "Serve",
       number: "03",
-      title: "Give the data a purpose.",
-      description: "Document the logic. Make the findings readable.",
+      title: "Share what the data shows.",
+      description: "I write down the logic and make the results easy to explore.",
       rows: [
         ["SQL analysis", "Business questions"],
         ["12 visualizations", "Databricks AI/BI"],
         ["State & payment filters", "Explore the detail"],
         ["Written insights", "Explain the result"],
       ],
-      footer: "OLIST · ANALYTICAL OUTPUTS",
+      footer: "OLIST · ANALYSIS AND DASHBOARD",
     },
   ],
 };
@@ -380,52 +380,52 @@ export const projectSnapshots = {
 
 export const playfulUI = {
   cricket: {
-    label: "OFF THE CLOCK",
-    title: "A little cricket break.",
-    hint: "One ball. One wicket. Give it a bowl.",
-    result: "Every match is a dataset.",
-    action: "Bowl a ball",
+    label: "WHEN I’M NOT AT MY DESK",
+    title: "A quick cricket break.",
+    hint: "Tap the ball and give it a bowl.",
+    result: "And that’s the over.",
+    action: "Bowl",
     replay: "Bowl again",
     playing: "Ball in flight…",
   },
   marble: {
-    label: "INTERACTIVE ILLUSTRATION",
-    title: "Give a little data a push.",
+    label: "TRY THE PIPELINE",
+    title: "Follow a record through the pipeline.",
     description:
-      "Drag the marble into the inlet and follow its journey. A small, playful take on pipeline thinking.",
-    action: "Launch marble",
+      "Drag the marble to the inlet and watch it pass through validation, transformation and serving.",
+    action: "Start the pipeline",
     replay: "Run it again",
     playing: "Rolling through…",
     stages: ["Validate", "Transform", "Serve"],
-    ready: "Drag to the inlet, or use Launch marble.",
-    complete: "A clean finish. Ready to serve.",
+    ready: "Drag the marble to the inlet, or select Start the pipeline.",
+    complete: "Done. The result is ready.",
   },
 };
 
 export const projectCardCopy = {
   olist: {
     title: "Olist E-Commerce",
-    document: "COMMERCE / ANALYSIS SHEET",
-    heading: "Trust the tables. Then ask better questions.",
+    document: "OLIST / SALES AND DELIVERY",
+    heading: "Start with clean tables.",
     stack: ["SQL", "Databricks", "AI/BI"],
     steps: [
-      "Check keys, nulls, dates, prices and review scores.",
-      "Analyze orders, delivery, sellers and payments.",
-      "Serve the findings in a 12-visual dashboard.",
+      "Check keys, missing values, dates, prices and review scores.",
+      "Look at orders, deliveries, sellers and payments.",
+      "Put the main findings in a 12-chart dashboard.",
     ],
-    note: "Delivery and review scores show association, not causation.",
+    note: "Delivery times and review scores move together here, but that doesn’t prove one caused the other.",
   },
   kkbox: {
     title: "KKBOX Churn Pipeline",
-    document: "SUBSCRIPTIONS / MODEL REPORT",
-    heading: "Predict churn. Keep the future out.",
+    document: "KKBOX / CHURN MODEL",
+    heading: "Check churn without using future data.",
     stack: ["PySpark", "Delta Lake", "MLflow", "Power BI"],
     steps: [
-      "Scope a 200,000-customer stratified sample.",
-      "Audit 3,172,115 transactions for temporal leakage.",
-      "Train, compare and track models across 10 notebooks.",
+      "Work with a stratified sample of 200,000 customers.",
+      "Check 3,172,115 transactions for future-data leakage.",
+      "Train and compare models, then track them in 10 notebooks.",
     ],
-    note: "Sample-based results. No user-log features. Month 12 activity is not true retention.",
+    note: "This is a sample and doesn’t include user logs. Month 12 activity isn’t the same as retention.",
   },
 };
 

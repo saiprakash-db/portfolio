@@ -383,7 +383,7 @@ export default function App() {
           </div>
           <div className="hero-bottom">
             <span className="mono">
-              VALIDATE CAREFULLY. BUILD REPRODUCIBLY.
+              I START BY CHECKING THE DATA.
             </span>
             <a href="#overview">
               Take a look around <span>↓</span>
@@ -401,9 +401,9 @@ export default function App() {
           aria-label="Portfolio overview"
         >
           <div className="section-kicker">
-            <span className="eyebrow">A LITTLE OF WHAT I DO</span>
+            <span className="eyebrow">MY WORK</span>
             <span className="mono">
-              BUILT WITH CURIOSITY. BACKED BY CHECKS.
+              PROJECTS, SKILLS AND THINGS I’VE LEARNED.
             </span>
           </div>
           <div className="bento-grid">
@@ -418,11 +418,11 @@ export default function App() {
                   <Icon name="code" />
                   <Icon size={17} />
                 </div>
-                <span className="eyebrow">THE TOOLKIT</span>
+                <span className="eyebrow">TOOLS I USE</span>
                 <h3>
-                  SQL. Python.
+                  Python, SQL
                   <br />
-                  Pipeline thinking.
+                  and data pipelines.
                 </h3>
                 <div className="skill-chips">
                   <span>Databricks</span>
@@ -437,15 +437,15 @@ export default function App() {
                   <span className="credential-icon">✓</span>
                   <Icon size={17} />
                 </div>
-                <span className="eyebrow">CONTINUOUS LEARNING</span>
+                <span className="eyebrow">COURSES</span>
                 <h3>
-                  Foundations,
+                  What I’ve
                   <br />
-                  put into practice.
+                  studied so far.
                 </h3>
                 <p>IBM Skills Network · Deloitte Forage</p>
                 <span className="text-link">
-                  2 completed credentials <Icon name="right" size={16} />
+                  Two credentials <Icon name="right" size={16} />
                 </span>
               </a>
             </Reveal>
@@ -455,7 +455,7 @@ export default function App() {
                   <div>
                     <Icon name="code" />
                     <span>
-                      Explore my GitHub<small>The work, in the open.</small>
+                      My GitHub<small>See the code and projects.</small>
                     </span>
                   </div>
                   <Icon />
@@ -464,7 +464,7 @@ export default function App() {
                   <div>
                     <Icon name="download" />
                     <span>
-                      My resume<small>A little more context. PDF.</small>
+                      My resume<small>Download the PDF.</small>
                     </span>
                   </div>
                   <Icon />
@@ -493,9 +493,9 @@ export default function App() {
           <Reveal>
             <SectionHeading
               index="01"
-              label="SELECTED PROJECTS"
-              title="Follow the data."
-              description="Two projects. One consistent approach: validate carefully, build reproducibly, explain honestly."
+              label="PROJECTS"
+              title="Projects I’ve worked on."
+              description="Here are two projects I built, from checking the source data to sharing what I found."
             />
           </Reveal>
           {projects.map((p) => (
@@ -507,9 +507,9 @@ export default function App() {
             <Reveal>
               <SectionHeading
                 index="02"
-                label="SKILLS & TOOLS"
-                title="A practical foundation."
-                description="The tools I use—and the habits that make the work reliable."
+              label="TOOLS AND SKILLS"
+              title="Tools I use."
+              description="A look at the tools I’ve used and the parts of data work I enjoy."
               />
             </Reveal>
             <div className="skills-grid">
@@ -541,8 +541,8 @@ export default function App() {
           <Reveal>
             <SectionHeading
               index="03"
-              label="EDUCATION & CREDENTIALS"
-              title="Always a student."
+              label="EDUCATION AND COURSES"
+              title="What I’ve studied."
             />
           </Reveal>
           <div className="education-layout">
@@ -589,11 +589,11 @@ export default function App() {
           <Reveal>
             <div className="about-layout">
               <div className="about-aside">
-                <span className="eyebrow">04 / BEHIND THE WORK</span>
+                <span className="eyebrow">04 / ABOUT ME</span>
                 <h2>
-                  Curious by nature.
+                  A little about me.
                   <br />
-                  <em>Careful by habit.</em>
+                  <em>And how I work.</em>
                 </h2>
                 <CricketToy />
               </div>
@@ -616,19 +616,19 @@ export default function App() {
                 <span className="availability">
                   <i /> OPEN TO WORK
                 </span>
-                <span className="mono">05 / LET’S CONNECT</span>
+                <span className="mono">05 / CONTACT</span>
               </div>
               <div className="contact-layout">
                 <div>
                   <h2>
-                    Good work starts
+                    Let’s talk about
                     <br />
-                    with a <em>conversation.</em>
+                    <em>data engineering.</em>
                   </h2>
                   <p>
-                    I’m looking for my first opportunity in data engineering.
+                    I’m looking for my first data engineering role.
                     <br />
-                    Have a role, a question, or a project to discuss? Say hello.
+                    If you’d like to talk about a role or one of my projects, send me a message.
                   </p>
                   <a className="email-link" href={`mailto:${profile.email}`}>
                     <span className="contact-email-address">
@@ -664,7 +664,7 @@ export default function App() {
       </main>
       <footer className="container">
         <a href="#home" className="footer-name">
-          Sai Prakash Lingala<span>Data engineering, thoughtfully.</span>
+          Sai Prakash Lingala<span>Data engineering in Hyderabad.</span>
         </a>
         <span className="mono">
           © {new Date().getFullYear()} · HYDERABAD, INDIA

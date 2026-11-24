@@ -101,7 +101,7 @@ p=Audit();p.feed(sys.stdin.read());print(json.dumps(p.__dict__,default=str))
   );
   assert.ok(!html.includes("project-folder"), "Superseded folder UI is absent");
   console.log(
-    `PASS: rendered page — ${audit.ids.length} unique IDs, ${audit.links.length} links, ${audit.images.length} images, ${assets.size} local assets, heading and ARIA targets.`,
+    `PASS: rendered page: ${audit.ids.length} unique IDs, ${audit.links.length} links, ${audit.images.length} images, ${assets.size} local assets, heading and ARIA targets.`,
   );
 } finally {
   await rm(temp, { recursive: true, force: true });
