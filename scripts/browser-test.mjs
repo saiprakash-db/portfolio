@@ -49,7 +49,7 @@ try {
         "ledgerguard",
         "reviewmate",
         "skills",
-        "education",
+        "journey",
         "about",
         "contact",
       ]) {
@@ -151,6 +151,13 @@ try {
       );
       assert.equal(await page.locator("h1").count(), 1);
       assert.equal(await page.locator(".project-story").count(), 4);
+      assert.equal(await page.locator(".case-study[open]").count(), 0);
+      for (const detail of await page.locator(".case-study").all()) {
+        await detail.locator("summary").click();
+        assert.equal(await detail.locator(".project-story").isVisible(), true);
+        await detail.locator("summary").click();
+        assert.equal(await detail.locator(".project-story").isVisible(), false);
+      }
       assert.equal(await page.locator(".certificate").count(), 2);
       // Reduced-motion interactions complete immediately and remain replayable.
       for (const exhibit of await page.locator(".project-exhibit").all()) {
@@ -184,6 +191,7 @@ try {
         assert.equal(await toggle.getAttribute("aria-expanded"), "true");
         await toggle.click();
       }
+      await page.getByText("Play the cricket mini-game", { exact: true }).click();
       const cricket = page.locator(".cricket-toy");
       await cricket.locator(".toy-action").click();
       assert.match(
@@ -191,6 +199,7 @@ try {
         /Every match is a dataset/,
       );
       await cricket.getByRole("button", { name: "Reset", exact: true }).click();
+      await page.getByText("Try the interactive data pipeline", { exact: true }).click();
       const marble = page.locator(".marble-toy");
       await marble.getByRole("button", { name: /Launch marble/ }).click();
       assert.match(
@@ -312,6 +321,7 @@ try {
   }
   // Normal motion: wheel scrolling must remain native during marble capture/rolling.
   await page.emulateMedia({ reducedMotion: "no-preference" });
+  await page.getByText("Try the interactive data pipeline", { exact: true }).click();
   await page.locator(".marble-toy").scrollIntoViewIfNeeded();
   await page.locator(".marble-toy .toy-action").click();
   const scene = await page.locator(".marble-scene").boundingBox();

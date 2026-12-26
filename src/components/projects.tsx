@@ -323,7 +323,7 @@ function Dashboard({ project }: { project: Project }) {
 }
 export function ProjectStory({ project }: { project: Project }) {
   return (
-    <article id={project.id} className="project-story anchor-section">
+    <article className="project-story anchor-section">
       <Reveal>
         <div className="story-heading">
           <span className="project-number">{project.number}</span>

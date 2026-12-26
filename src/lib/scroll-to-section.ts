@@ -8,6 +8,8 @@ export function scrollToSection(
   const section = document.getElementById(id);
   if (!section) return false;
 
+  if (section instanceof HTMLDetailsElement) section.open = true;
+
   const target =
     section.querySelector<HTMLElement>(sectionStartSelector) ?? section;
   const headerBottom =

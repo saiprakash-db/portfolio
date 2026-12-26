@@ -23,7 +23,6 @@ export const profile = {
 };
 export const navigation = [
   { id: "home", label: "Profile" },
-  { id: "overview", label: "Overview" },
   { id: "projects", label: "Projects" },
   { id: "skills", label: "Skills" },
   { id: "journey", label: "Education" },

@@ -55,7 +55,6 @@ export default function App() {
   useEffect(() => {
     const ids = [
       "home",
-      "overview",
       "projects",
       "skills",
       "journey",
@@ -385,7 +384,7 @@ export default function App() {
             <span className="mono">
               I BUILD, TEST AND IMPROVE.
             </span>
-            <a href="#overview">
+            <a href="#projects">
               Take a look around <span>↓</span>
             </a>
           </div>
@@ -395,114 +394,36 @@ export default function App() {
             </button>
           )}
         </section>
-        <section
-          id="overview"
-          className="container overview anchor-section"
-          aria-label="Portfolio overview"
-        >
-          <div className="section-kicker">
-            <span className="eyebrow">MY WORK</span>
-            <span className="mono">
-              PROJECTS, SKILLS AND THINGS I’VE LEARNED.
-            </span>
+        <section id="projects" className="container overview anchor-section">
+          <div id="overview" className="anchor-section">
+            <Reveal>
+              <SectionHeading
+                index="01"
+                label="PROJECTS"
+                title="Projects I've worked on."
+                description="Four projects in data, backend development and AI."
+              />
+            </Reveal>
+            <div className="bento-grid compact-project-grid">
+              {projects.map((p) => (
+                <Reveal className="bento-project" key={p.id}>
+                  <ProjectMini project={p} />
+                </Reveal>
+              ))}
+            </div>
           </div>
-          <div className="bento-grid">
+          <div className="case-study-list">
+            <h3>Project case studies</h3>
             {projects.map((p) => (
-              <Reveal className="bento-project" key={p.id}>
-                <ProjectMini project={p} />
-              </Reveal>
+              <details id={p.id} key={p.id} name="project-case-studies" className="case-study anchor-section">
+                <summary>
+                  <span>{p.title}</span>
+                  <span className="case-study-action">Details <Icon name="right" size={17} /></span>
+                </summary>
+                <ProjectStory project={p} />
+              </details>
             ))}
-            <Reveal className="bento-skills">
-              <a href="#skills" className="card small-card">
-                <div className="card-top">
-                  <Icon name="code" />
-                  <Icon size={17} />
-                </div>
-                <span className="eyebrow">TOOLS I USE</span>
-                <h3>
-                  Python, Java, SQL
-                  <br />
-                  and reliable APIs.
-                </h3>
-                <div className="skill-chips">
-                  <span>Databricks</span>
-                  <span>PySpark</span>
-                  <span>Spring Boot</span>
-                  <span>FastAPI</span>
-                  <span>Docker</span>
-                </div>
-              </a>
-            </Reveal>
-            <Reveal className="bento-cert">
-              <a href="#journey" className="card small-card">
-                <div className="card-top">
-                  <span className="credential-icon">✓</span>
-                  <Icon size={17} />
-                </div>
-                <span className="eyebrow">COURSES</span>
-                <h3>
-                  What I’ve
-                  <br />
-                  studied so far.
-                </h3>
-                <p>IBM Skills Network · Deloitte Forage</p>
-                <span className="text-link">
-                  Two credentials <Icon name="right" size={16} />
-                </span>
-              </a>
-            </Reveal>
-            <Reveal className="bento-links">
-              <div className="card link-card">
-                <External href={profile.github}>
-                  <div>
-                    <Icon name="code" />
-                    <span>
-                      My GitHub<small>See the code and projects.</small>
-                    </span>
-                  </div>
-                  <Icon />
-                </External>
-                <a href={profile.resume} download>
-                  <div>
-                    <Icon name="download" />
-                    <span>
-                      My resume<small>Download the PDF.</small>
-                    </span>
-                  </div>
-                  <Icon />
-                </a>
-                <a href="#contact">
-                  <div>
-                    <Icon name="pin" />
-                    <span>
-                      Hyderabad, India
-                      <small>
-                        <i className="status-dot" /> Open to my first
-                        opportunity.
-                      </small>
-                    </span>
-                  </div>
-                  <Icon />
-                </a>
-              </div>
-            </Reveal>
           </div>
-        </section>
-        <section
-          id="projects"
-          className="container projects-section anchor-section"
-        >
-          <Reveal>
-            <SectionHeading
-              index="01"
-              label="PROJECTS"
-              title="Projects I’ve worked on."
-              description="Four projects covering data pipelines, analytics, backend APIs and AI-powered applications."
-            />
-          </Reveal>
-          {projects.map((p) => (
-            <ProjectStory project={p} key={p.id} />
-          ))}
         </section>
         <section id="skills" className="skills-section anchor-section">
           <div className="container">
@@ -510,7 +431,7 @@ export default function App() {
               <SectionHeading
                 index="02"
               label="TOOLS AND SKILLS"
-              title="Tools I use."
+              title="Technical skills."
               description="Languages, frameworks, platforms and tools I’ve used in my data, backend and AI projects."
               />
             </Reveal>
@@ -518,7 +439,6 @@ export default function App() {
               {skills.map((s) => (
                 <Reveal key={s.title}>
                   <div className="skill-group">
-                    <span className="mono skill-number">{s.number}</span>
                     <h3>{s.title}</h3>
                     <p>{s.description}</p>
                     <ul>
@@ -531,9 +451,10 @@ export default function App() {
                 </Reveal>
               ))}
             </div>
-            <Reveal>
+            <details className="optional-toy">
+              <summary>Try the interactive data pipeline</summary>
               <MarblePipeline />
-            </Reveal>
+            </details>
           </div>
         </section>
         <section
@@ -597,7 +518,10 @@ export default function App() {
                   <br />
                   <em>And how I work.</em>
                 </h2>
-                <CricketToy />
+                <details className="optional-toy">
+                  <summary>Play the cricket mini-game</summary>
+                  <CricketToy />
+                </details>
               </div>
               <div className="about-copy">
                 <p className="about-lead">{profile.about}</p>
