@@ -11,7 +11,7 @@
 - Local resume, certificate images, favicon and Open Graph image are included.
 - Project repositories were never placed in this workspace.
 
-## Browser verification — blocked, not passed
+## Browser verification (blocked, not passed)
 
 The preview server failed with `listen EPERM: operation not permitted 127.0.0.1:5173`. Chromium failed with `MachPortRendezvousServer ... Permission denied (1100)`. Lighthouse was attempted and failed waiting for Chrome's debugging port. No screenshot, browser audit, runtime-console clearance, FPS result or Lighthouse score is claimed.
 
@@ -121,7 +121,7 @@ The hero, navigation, project previews, typography, spacing and case-study hiera
 - Added editable project-card content in data.ts and replaced the previous folder stylesheet rather than stacking more folder overrides. Regression selectors now verify default-visible results, persistent case-study access, page switching and reserved height.
 - Production build and 32 text-token contrast checks pass. Retried installed Chrome via cached Playwright: browser exits with SIGABRT under this environment. Visual device verification remains outstanding; no flawless-rendering claim is made.
 
-## Final code audit — 10 October 2026
+## Final code audit (10 October 2026)
 
 - Added one practical enhancement: copy email, with feedback based on the clipboard result, denied/unavailable-clipboard guidance, duplicate-click prevention, and timeout/unmount cleanup. Existing mailto remains available.
 - Corrected external-link attribute forwarding so project source links retain their descriptive accessible names. Initialized the browser theme-color from the resolved first-load theme; guarded the theme animation fallback.
