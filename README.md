@@ -1,6 +1,6 @@
 # Sai Prakash Lingala: Quiet Pipeline
 
-A responsive data-engineering portfolio built with React, Vite, TypeScript, Tailwind CSS and Framer Motion. Includes two project stories, light/dark themes, a mobile menu, a keyboard command palette, accessible contact links and downloadable source documents.
+A responsive software, data and AI portfolio built with React, Vite, TypeScript, Tailwind CSS and Framer Motion. Includes four project stories, light/dark themes, a mobile menu, a keyboard command palette, accessible contact links and downloadable source documents.
 
 ## Run
 

@@ -14,7 +14,33 @@ import {
 } from "../data";
 import { Reveal } from "../motion";
 import { Icon, External } from "./ui";
+const isDataProject = (project: Project) => project.id === "olist" || project.id === "kkbox";
+
 function ProjectSnapshot({ project }: { project: Project }) {
+  if (!isDataProject(project)) {
+    const ledgerguard = project.id === "ledgerguard";
+    return (
+      <div className="mini-visual">
+        <div className="commerce-visual">
+          <div className="visual-heading">
+            <span className="mono">{ledgerguard ? "LEDGERGUARD / API" : "REVIEWMATE / AI"}</span>
+            <span className="visual-badge">DOCKER COMPOSE</span>
+          </div>
+          <div className="commerce-value">{ledgerguard ? "94" : "184"}</div>
+          <span className="visual-metric-label">{ledgerguard ? "Portable and live MySQL tests passed" : "Automated tests passed"}</span>
+          <div className="commerce-ledger">
+            {project.metrics.slice(1).map((metric) => (
+              <div key={metric.label}><span>{metric.label}</span><strong>{metric.value}</strong></div>
+            ))}
+          </div>
+          <div className="commerce-foot">
+            <span className="mono">{ledgerguard ? "ATOMIC TRANSFERS · AUDIT LOGS" : "DIFF EVIDENCE · REVIEW HISTORY"}</span>
+            <Icon name="check" size={16} />
+          </div>
+        </div>
+      </div>
+    );
+  }
   return (
     <div className="mini-visual">
       {project.id === "olist" ? (
@@ -90,7 +116,7 @@ export function ProjectMini({ project }: { project: Project }) {
   const reduced = useReducedMotion();
   const toggle = useRef<HTMLButtonElement>(null);
   const panelId = `project-notes-${project.id}`;
-  const copy = projectCardCopy[project.id === "olist" ? "olist" : "kkbox"];
+  const copy = projectCardCopy[project.id as keyof typeof projectCardCopy];
   const transition = reduced
     ? { duration: 0 }
     : { type: "spring" as const, stiffness: 210, damping: 28 };
@@ -173,7 +199,7 @@ export function ProjectMini({ project }: { project: Project }) {
               href={`${project.repo}/blob/main/${project.dashboard}`}
               className="exhibit-dashboard"
             >
-              View the dashboard on GitHub <Icon size={14} />
+              {isDataProject(project) ? "View the dashboard on GitHub" : "View project verification on GitHub"} <Icon size={14} />
             </External>
           </motion.div>
         </div>
@@ -318,10 +344,10 @@ export function ProjectStory({ project }: { project: Project }) {
       <div className="story-body">
         <div className="story-context">
           <Reveal>
-            <span className="eyebrow">WHAT I WANTED TO KNOW</span>
+            <span className="eyebrow">{isDataProject(project) ? "WHAT I WANTED TO KNOW" : "THE PROBLEM"}</span>
             <p className="problem">{project.problem}</p>
             <div className="data-context">
-              <span className="eyebrow">DATA USED</span>
+              <span className="eyebrow">{isDataProject(project) ? "DATA USED" : "SERVICE AND DATA"}</span>
               <p>{project.data}</p>
             </div>
             <div className="source-files">
@@ -356,11 +382,11 @@ export function ProjectStory({ project }: { project: Project }) {
       <Reveal>
         <div className="pipeline-container">
           <div className="pipeline-caption">
-            <span className="eyebrow">PIPELINE STEPS</span>
+            <span className="eyebrow">{isDataProject(project) ? "PIPELINE STEPS" : "SERVICE WORKFLOW"}</span>
             <span className="mono">
-              {project.id === "kkbox"
+              {project.workflowLabel ?? (project.id === "kkbox"
                 ? "10 NOTEBOOKS / BATCH WORKFLOW"
-                : "FROM ORDERS TO DASHBOARD"}
+                : "FROM ORDERS TO DASHBOARD")}
             </span>
           </div>
           <Pipeline stages={project.pipeline} />
@@ -380,9 +406,9 @@ export function ProjectStory({ project }: { project: Project }) {
         <Reveal className="insight-copy">
           <span className="eyebrow">RESULTS</span>
           <h4>
-            {project.id === "olist"
+            {project.resultTitle ?? (project.id === "olist"
               ? "Delivery times and customer reviews"
-              : "Auto-renew and churn"}
+              : "Auto-renew and churn")}
           </h4>
           <p>{project.insight}</p>
         </Reveal>
@@ -408,7 +434,7 @@ export function ProjectStory({ project }: { project: Project }) {
                 Lower-rated orders took longer to arrive on average.
               </span>
             </>
-          ) : (
+          ) : project.id === "kkbox" ? (
             <>
               <span className="mono">MODEL COMPARISON / ROC-AUC</span>
               {modelComparison.map((m) => (
@@ -426,6 +452,16 @@ export function ProjectStory({ project }: { project: Project }) {
                 Random Forest performed best. Churn rate: 6.39%.
               </span>
             </>
+          ) : (
+            <>
+              <span className="mono">VERIFIED PROJECT RESULTS</span>
+              {project.metrics.map((metric) => (
+                <div className="model-row" key={metric.label}>
+                  <div><span>{metric.label}</span><strong>{metric.value}</strong></div>
+                </div>
+              ))}
+              <span className="chart-note">Results from the project verification documentation.</span>
+            </>
           )}
         </Reveal>
       </div>
@@ -437,7 +473,19 @@ export function ProjectStory({ project }: { project: Project }) {
             <p>{project.caveat}</p>
           </div>
         </aside>
-        <Dashboard project={project} />
+        {isDataProject(project) ? <Dashboard project={project} /> : (
+          <div className="dashboard-frame">
+            <div className="dashboard-toolbar">
+              <span><i /><i /><i /></span><span className="mono">PROJECT DOCUMENTATION</span><Icon name="code" size={17} />
+            </div>
+            <div className="dashboard-unavailable">
+              <span className="dashboard-symbol"><Icon name="code" size={28} /></span>
+              <h4>{project.id === "ledgerguard" ? "API architecture and verification" : "API preview and verification"}</h4>
+              <p>{project.dashboardDescription}</p>
+              <External href={`${project.repo}/blob/main/${project.dashboard}`} className="text-link">View on GitHub <Icon size={16} /></External>
+            </div>
+          </div>
+        )}
       </Reveal>
     </article>
   );

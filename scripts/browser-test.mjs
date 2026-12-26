@@ -46,6 +46,8 @@ try {
         "overview",
         "olist",
         "kkbox",
+        "ledgerguard",
+        "reviewmate",
         "skills",
         "education",
         "about",
@@ -148,7 +150,7 @@ try {
         "Navigation has no selection tray",
       );
       assert.equal(await page.locator("h1").count(), 1);
-      assert.equal(await page.locator(".project-story").count(), 2);
+      assert.equal(await page.locator(".project-story").count(), 4);
       assert.equal(await page.locator(".certificate").count(), 2);
       // Reduced-motion interactions complete immediately and remain replayable.
       for (const exhibit of await page.locator(".project-exhibit").all()) {

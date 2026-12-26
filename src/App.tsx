@@ -208,7 +208,7 @@ export default function App() {
             </svg>
             <span className="brand-text">
               <span>Sai Prakash Lingala</span>
-              <small>Data engineering portfolio</small>
+              <small>Software, data & AI portfolio</small>
             </span>
           </a>
           <nav className="desktop-nav" aria-label="Main navigation">
@@ -383,7 +383,7 @@ export default function App() {
           </div>
           <div className="hero-bottom">
             <span className="mono">
-              I START BY CHECKING THE DATA.
+              I BUILD, TEST AND IMPROVE.
             </span>
             <a href="#overview">
               Take a look around <span>↓</span>
@@ -420,14 +420,16 @@ export default function App() {
                 </div>
                 <span className="eyebrow">TOOLS I USE</span>
                 <h3>
-                  Python, SQL
+                  Python, Java, SQL
                   <br />
-                  and data pipelines.
+                  and reliable APIs.
                 </h3>
                 <div className="skill-chips">
                   <span>Databricks</span>
                   <span>PySpark</span>
-                  <span>Delta Lake</span>
+                  <span>Spring Boot</span>
+                  <span>FastAPI</span>
+                  <span>Docker</span>
                 </div>
               </a>
             </Reveal>
@@ -495,7 +497,7 @@ export default function App() {
               index="01"
               label="PROJECTS"
               title="Projects I’ve worked on."
-              description="Here are two projects I built, from checking the source data to sharing what I found."
+              description="Four projects covering data pipelines, analytics, backend APIs and AI-powered applications."
             />
           </Reveal>
           {projects.map((p) => (
@@ -509,7 +511,7 @@ export default function App() {
                 index="02"
               label="TOOLS AND SKILLS"
               title="Tools I use."
-              description="A look at the tools I’ve used and the parts of data work I enjoy."
+              description="Languages, frameworks, platforms and tools I’ve used in my data, backend and AI projects."
               />
             </Reveal>
             <div className="skills-grid">
@@ -623,10 +625,10 @@ export default function App() {
                   <h2>
                     Let’s talk about
                     <br />
-                    <em>data engineering.</em>
+                    <em>data, software and AI.</em>
                   </h2>
                   <p>
-                    I’m looking for my first data engineering role.
+                    I’m open to junior opportunities in data analytics, data engineering, backend software development and AI applications.
                     <br />
                     If you’d like to talk about a role or one of my projects, send me a message.
                   </p>
@@ -664,7 +666,7 @@ export default function App() {
       </main>
       <footer className="container">
         <a href="#home" className="footer-name">
-          Sai Prakash Lingala<span>Data engineering in Hyderabad.</span>
+          Sai Prakash Lingala<span>Software, data and AI in Hyderabad.</span>
         </a>
         <span className="mono">
           © {new Date().getFullYear()} · HYDERABAD, INDIA

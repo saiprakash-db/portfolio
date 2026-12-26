@@ -9,14 +9,14 @@ export const profile = {
   linkedin: "https://www.linkedin.com/in/sai-prakash-lingala-400854287",
   resume: "/assets/sai-prakash-lingala-resume.pdf",
   headline: ["Sai Prakash", "Lingala."],
-  roleLine: "AI graduate looking to build a career in data engineering.",
-  availability: "Looking for a junior data engineering role",
+  roleLine: "AI graduate building data systems, backend APIs and AI applications.",
+  availability: "Open to junior data, backend and AI roles",
   introduction:
-    "I recently graduated in AI and live in Hyderabad. I use Python, SQL and Databricks to build reliable data pipelines, from checking the source data to sharing the results.",
+    "I’m an Artificial Intelligence graduate based in Hyderabad. I build data pipelines and analytics with Python, SQL and Databricks, and develop backend services with Java, Spring Boot, FastAPI, MySQL and Docker.",
   about:
-    "I recently finished my B.Tech in Artificial Intelligence at Anurag University. I’m based in Hyderabad and looking for my first role in data engineering. I’ve been building with Python, SQL and Databricks, and I’m keen to keep learning on real projects.",
+    "I completed my B.Tech in Artificial Intelligence at Anurag University. My projects span data analysis, data engineering, backend software development and AI applications. I’m looking for an entry-level Data Analyst, Data Engineer, Software Engineer, Backend Developer, Java Developer, Python Developer or AI Application Developer role.",
   philosophy:
-    "I like getting the details right before making a dashboard. I check keys, clean messy records and ask whether a model’s results make sense. I’ve learned that good data checks make the results easier to explain and trust.",
+    "I enjoy building things that work reliably. I check data quality, validate API requests, test database transactions and review model outputs before trusting them. I use Docker and automated tests to make my projects easier to run and verify.",
   cricket:
     "When I’m away from my laptop, I’m usually watching cricket. I enjoy spotting the patterns in a match almost as much as the game itself.",
   languages: ["English", "Telugu", "Hindi"],
@@ -31,33 +31,10 @@ export const navigation = [
   { id: "contact", label: "Contact" },
 ];
 export const heroStats = [
-  {
-    value: 3172115,
-    display: "3.17M",
-    label: "Leakage-safe transactions",
-    project: "KKBOX",
-    decimals: 2,
-    divisor: 1e6,
-    suffix: "M",
-  },
-  {
-    value: 99441,
-    display: "99,441",
-    label: "Orders analyzed",
-    project: "OLIST",
-    decimals: 0,
-    divisor: 1,
-    suffix: "",
-  },
-  {
-    value: 0.9465,
-    display: "0.9465",
-    label: "Random Forest ROC-AUC",
-    project: "KKBOX",
-    decimals: 4,
-    divisor: 1,
-    suffix: "",
-  },
+  { value: 99441, display: "99,441", label: "Orders analyzed", project: "OLIST", decimals: 0, divisor: 1, suffix: "" },
+  { value: 0.9465, display: "0.9465", label: "Random Forest ROC-AUC", project: "KKBOX", decimals: 4, divisor: 1, suffix: "" },
+  { value: 94, display: "94", label: "Portable and MySQL tests passed", project: "LEDGERGUARD", decimals: 0, divisor: 1, suffix: "" },
+  { value: 184, display: "184", label: "Automated tests passed", project: "REVIEWMATE", decimals: 0, divisor: 1, suffix: "" },
 ];
 export type Project = {
   id: string;
@@ -76,6 +53,8 @@ export type Project = {
   insight: string;
   caveat: string;
   dashboard: string;
+  workflowLabel?: string;
+  resultTitle?: string;
   dashboardAlt: string;
   dashboardDescription: string;
   files: { name: string; path: string }[];
@@ -209,69 +188,288 @@ export const projects: Project[] = [
       { name: "Business analysis", path: "sql/business_analysis.sql" },
     ],
   },
+  {
+    "id": "ledgerguard",
+    "number": "03",
+    "title": "LedgerGuard Payment API",
+    "shortTitle": "LedgerGuard payment backend.",
+    "category": "JAVA BACKEND · FINTECH SIMULATION",
+    "description": "I built a payment API that simulates INR transfers with reliable transactions, idempotency and audit history.",
+    "repo": "https://github.com/saiprakash-db/ledgerguard-payment-api",
+    "stack": [
+      "Java 21",
+      "Spring Boot",
+      "Spring Data JPA",
+      "Hibernate",
+      "MySQL",
+      "Flyway",
+      "Maven",
+      "Docker",
+      "Docker Compose",
+      "JUnit",
+      "Postman",
+      "Swagger",
+      "GitHub Actions"
+    ],
+    "problem": "How can a payment service protect demo account balances when requests arrive concurrently, a transaction fails or a client retries a transfer?",
+    "data": "The local simulation uses demo INR accounts, payment transactions, idempotency records and audit events stored in MySQL.",
+    "pipeline": [
+      "Validate request",
+      "Check idempotency",
+      "Lock account rows",
+      "Commit transfer",
+      "Record audit",
+      "Return response"
+    ],
+    "approach": [
+      {
+        "title": "Build the API and schema.",
+        "text": "I used Spring Boot REST controllers, validation, JPA repositories and Flyway migrations to create accounts and payment records."
+      },
+      {
+        "title": "Protect the transaction.",
+        "text": "I used database row locking, exact decimal arithmetic and an idempotency key to prevent duplicate committed transfers."
+      },
+      {
+        "title": "Verify and package the service.",
+        "text": "I added JUnit and MySQL integration tests, OpenAPI documentation, a Postman collection and Docker Compose."
+      }
+    ],
+    "metrics": [
+      {
+        "value": "49",
+        "label": "Portable tests passed"
+      },
+      {
+        "value": "45",
+        "label": "Live MySQL tests passed"
+      },
+      {
+        "value": "95.16%",
+        "label": "Portable line coverage"
+      },
+      {
+        "value": "41",
+        "label": "Postman assertions passed"
+      }
+    ],
+    "insight": "The API demonstrates atomic balance updates and safe retries. Transfer records and success audits are saved in the same transaction, while correlation IDs make requests easier to trace.",
+    "caveat": "LedgerGuard is a local simulation using demo funds, not a production payment service or a system for real financial transactions.",
+    "dashboard": "README.md",
+    "dashboardAlt": "LedgerGuard architecture and verification documentation",
+    "dashboardDescription": "Repository documentation with architecture, REST endpoints, transaction example and verification results.",
+    "workflowLabel": "PAYMENT REQUEST TO COMMITTED TRANSFER",
+    "resultTitle": "Reliable transfers and safe retries",
+    "files": [
+      {
+        "name": "Project documentation",
+        "path": "README.md"
+      },
+      {
+        "name": "Database migrations",
+        "path": "src/main/resources/db/migration"
+      },
+      {
+        "name": "Postman collection",
+        "path": "docs/postman/LedgerGuard.postman_collection.json"
+      },
+      {
+        "name": "Docker Compose",
+        "path": "compose.yaml"
+      }
+    ]
+  },
+  {
+    "id": "reviewmate",
+    "number": "04",
+    "title": "ReviewMate AI Code Review API",
+    "shortTitle": "ReviewMate AI review backend.",
+    "category": "PYTHON BACKEND · GENERATIVE AI",
+    "description": "I built a FastAPI service that reviews public GitHub pull requests with Gemini and validates findings against code diffs.",
+    "repo": "https://github.com/saiprakash-db/reviewmate-ai",
+    "stack": [
+      "Python",
+      "FastAPI",
+      "Pydantic",
+      "Gemini API",
+      "GitHub REST API",
+      "SQLAlchemy",
+      "MySQL",
+      "Alembic",
+      "Docker",
+      "Docker Compose",
+      "Pytest",
+      "GitHub Actions"
+    ],
+    "problem": "How can an AI code review provide feedback that a developer can verify, while tracking review history and coverage of the supplied patches?",
+    "data": "The service uses public pull request metadata and changed-file patches from the GitHub API. Review findings and history are stored in a relational MySQL database.",
+    "pipeline": [
+      "Fetch public PR",
+      "Screen patches",
+      "Review with Gemini",
+      "Validate evidence",
+      "Rank findings",
+      "Store review"
+    ],
+    "approach": [
+      {
+        "title": "Integrate the services.",
+        "text": "I used FastAPI, Pydantic and the GitHub REST API to fetch public pull request metadata and patches."
+      },
+      {
+        "title": "Check AI review results.",
+        "text": "I integrated Gemini with structured JSON output, secret screening, evidence checks, severity ranking and deduplication."
+      },
+      {
+        "title": "Save and verify reviews.",
+        "text": "I built review history and SQL analytics with SQLAlchemy, Alembic and MySQL, then packaged services with Docker Compose and tested them with Pytest."
+      }
+    ],
+    "metrics": [
+      {
+        "value": "184",
+        "label": "Automated tests passed"
+      },
+      {
+        "value": "95.02%",
+        "label": "Combined application coverage"
+      },
+      {
+        "value": "5",
+        "label": "Finding severity levels"
+      },
+      {
+        "value": "3",
+        "label": "Review coverage states"
+      }
+    ],
+    "insight": "ReviewMate links each saved finding to evidence in the supplied diff and reports which files were analyzed or skipped. Saved history and severity statistics help developers review results.",
+    "caveat": "AI findings are suggestions, not guaranteed defects. Review completeness depends on the available patches, input limits and external API responses.",
+    "dashboard": "docs/images/swagger-ui.png",
+    "dashboardAlt": "ReviewMate Swagger UI showing GitHub, review and health operations",
+    "dashboardDescription": "Swagger UI screenshot of the backend API routes, available in the project repository.",
+    "workflowLabel": "PUBLIC PULL REQUEST TO VALIDATED REVIEW",
+    "resultTitle": "Evidence-linked AI review findings",
+    "files": [
+      {
+        "name": "Project documentation",
+        "path": "README.md"
+      },
+      {
+        "name": "Review services",
+        "path": "app/services"
+      },
+      {
+        "name": "Database migrations",
+        "path": "migrations/versions"
+      },
+      {
+        "name": "Docker Compose",
+        "path": "compose.yaml"
+      }
+    ]
+  },
 ];
 export const skills = [
   {
-    number: "01",
-    title: "Build & transform",
-    description: "Turn raw records into data I can work with.",
-    items: [
+    "number": "01",
+    "title": "Data engineering",
+    "description": "Prepare reliable data and build repeatable pipelines.",
+    "items": [
       "Python",
       "SQL",
       "PySpark",
-      "ETL pipelines",
-      "Data transformation",
+      "ETL & ELT",
       "Data integration",
+      "Data warehousing",
       "Databricks",
-      "Delta Lake",
-    ],
+      "Delta Lake"
+    ]
   },
   {
-    number: "02",
-    title: "Validate & analyze",
-    description: "Check the data before drawing conclusions.",
-    items: [
-      "MySQL",
-      "Databricks SQL",
+    "number": "02",
+    "title": "Analytics & visualization",
+    "description": "Check data quality, explore patterns and communicate results.",
+    "items": [
+      "Power BI",
+      "Excel",
+      "Matplotlib",
       "Pandas",
       "NumPy",
       "EDA",
       "Data cleaning",
-      "Data validation",
-      "DBMS",
-    ],
+      "Data validation"
+    ]
   },
   {
-    number: "03",
-    title: "Model & communicate",
-    description: "Build models and explain what they show.",
-    items: [
-      "Power BI",
-      "Excel",
-      "Matplotlib",
+    "number": "03",
+    "title": "Backend development",
+    "description": "Build REST APIs with reliable services and relational persistence.",
+    "items": [
+      "Java",
+      "Spring Boot",
+      "Spring Data JPA",
+      "Hibernate",
+      "FastAPI",
+      "Pydantic",
+      "REST APIs",
+      "OOP",
+      "MySQL",
+      "SQLAlchemy",
+      "Flyway",
+      "Alembic"
+    ]
+  },
+  {
+    "number": "04",
+    "title": "AI & machine learning",
+    "description": "Build models and integrate AI into practical applications.",
+    "items": [
       "Spark MLlib",
       "MLflow",
       "Machine learning",
-      "Artificial intelligence",
-    ],
+      "Gemini API",
+      "LLM integration",
+      "Prompt engineering",
+      "Structured outputs",
+      "Model evaluation"
+    ]
   },
   {
-    number: "04",
-    title: "Work well with others",
-    description: "Keep the work organized and easy to follow.",
-    items: [
+    "number": "05",
+    "title": "Platforms & containerization",
+    "description": "Run isolated application and database services reliably.",
+    "items": [
+      "Databricks",
+      "MLflow",
+      "Docker",
+      "Docker Compose",
+      "Container images",
+      "Health checks",
+      "Persistent volumes",
+      "GitHub Actions"
+    ]
+  },
+  {
+    "number": "06",
+    "title": "Testing & developer tools",
+    "description": "Document APIs, test behavior and keep work easy to reproduce.",
+    "items": [
       "Git",
       "GitHub",
-      "OOPS",
+      "Maven",
+      "JUnit",
+      "MockMvc",
+      "Pytest",
+      "JaCoCo",
+      "Postman",
+      "Swagger / OpenAPI",
       "Problem-solving",
       "Communication",
-      "Team collaboration",
-      "Claude",
-      "GPT",
-      "Gemini",
+      "Team collaboration"
     ],
-    note: "I use AI tools to help with routine tasks, then check the output before using it.",
-  },
+    "note": "I use AI development tools such as Claude, Codex and Gemini while checking the results myself."
+  }
 ];
 export const education = [
   {
@@ -426,6 +624,40 @@ export const projectCardCopy = {
       "Train and compare models, then track them in 10 notebooks.",
     ],
     note: "This is a sample and doesn’t include user logs. Month 12 activity isn’t the same as retention.",
+  },
+  ledgerguard: {
+    "title": "LedgerGuard Payment API",
+    "document": "LEDGERGUARD / PAYMENT API",
+    "heading": "Make transfers reliable.",
+    "stack": [
+      "Java",
+      "Spring Boot",
+      "MySQL",
+      "Docker"
+    ],
+    "steps": [
+      "Validate requests and protect balances using database transactions.",
+      "Handle concurrent updates and repeated requests using row locks and idempotency.",
+      "Test the API and run it with Docker Compose."
+    ],
+    "note": "Local payment simulation with demo accounts and funds."
+  },
+  reviewmate: {
+    "title": "ReviewMate AI Code Review",
+    "document": "REVIEWMATE / AI REVIEW API",
+    "heading": "Make AI feedback verifiable.",
+    "stack": [
+      "Python",
+      "FastAPI",
+      "Gemini API",
+      "Docker"
+    ],
+    "steps": [
+      "Fetch public pull requests and screen the supplied patches.",
+      "Validate and rank structured Gemini findings against code evidence.",
+      "Save review history in MySQL and verify it with automated tests."
+    ],
+    "note": "AI findings are suggestions, with coverage based on available patches."
   },
 };
 

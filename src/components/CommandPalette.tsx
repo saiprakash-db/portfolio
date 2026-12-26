@@ -1,5 +1,5 @@
 import { useEffect, useRef, useState } from "react";
-import { navigation } from "../data";
+import { navigation, projects } from "../data";
 import { Icon } from "./ui";
 import { scrollToSection } from "../lib/scroll-to-section";
 
@@ -17,8 +17,7 @@ export function CommandPalette({
   const entries = [
     ...navigation.filter((entry) => entry.id !== "journey"),
     { id: "journey", label: "Journey & credentials" },
-    { id: "olist", label: "Olist project" },
-    { id: "kkbox", label: "KKBOX project" },
+    ...projects.map(project => ({ id: project.id, label: `${project.title} project` })),
   ].filter((n) => n.label.toLowerCase().includes(query.trim().toLowerCase()));
 
   useEffect(() => {
@@ -138,7 +137,7 @@ export function CommandPalette({
               <span className="command-result-name">
                 <Icon
                   name={
-                    entry.id === "olist" || entry.id === "kkbox"
+                    projects.some(project => project.id === entry.id)
                       ? "code"
                       : "right"
                   }
